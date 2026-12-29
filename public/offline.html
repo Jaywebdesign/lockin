@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F3FC" />
+    <meta name="robots" content="noindex" />
+    <title>You&rsquo;re offline &middot; LockIn</title>
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg-a: #e9ddff;
+        --bg-b: #f6f3fc;
+        --bg-c: #fbf8ff;
+        --card: rgba(255, 255, 255, 0.78);
+        --ring: rgba(109, 74, 230, 0.18);
+        --text: #241b3a;
+        --muted: #6c6285;
+        --primary: #6d4ae6;
+        --primary-2: #8b5cf6;
+        --primary-text: #ffffff;
+        --shadow: 0 30px 80px -36px rgba(83, 52, 176, 0.45);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-a: #2e2154;
+          --bg-b: #1e1733;
+          --bg-c: #171226;
+          --card: rgba(42, 32, 70, 0.82);
+          --ring: rgba(196, 169, 255, 0.16);
+          --text: #f3ecff;
+          --muted: #b3a7cf;
+          --primary: #c4a9ff;
+          --primary-2: #a98bff;
+          --primary-text: #22163f;
+          --shadow: 0 30px 80px -36px rgba(0, 0, 0, 0.65);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        min-height: 100dvh;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        padding-top: max(24px, env(safe-area-inset-top));
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+        background:
+          radial-gradient(60rem 34rem at 50% -12%, var(--bg-a), transparent 70%),
+          linear-gradient(180deg, var(--bg-b), var(--bg-c));
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: 100%;
+        max-width: 430px;
+        padding: 36px 28px 32px;
+        border-radius: 32px;
+        background: var(--card);
+        box-shadow: var(--shadow), 0 0 0 1px var(--ring);
+        text-align: center;
+        backdrop-filter: blur(18px);
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-mark {
+        display: inline-flex;
+        width: 28px;
+        height: 28px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30%;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: var(--primary-text);
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .mascot {
+        display: block;
+        width: 148px;
+        height: 148px;
+        margin: 22px auto 4px;
+        object-fit: contain;
+        filter: drop-shadow(0 16px 26px rgba(109, 74, 230, 0.22));
+      }
+
+      h1 {
+        margin: 10px 0 8px;
+        font-size: 26px;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+      }
+
+      p {
+        margin: 0 auto;
+        max-width: 34ch;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      button {
+        margin-top: 24px;
+        width: 100%;
+        height: 48px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        color: var(--primary-text);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 14px 28px -14px rgba(109, 74, 230, 0.75);
+        transition: transform 120ms ease, filter 120ms ease;
+      }
+
+      button:hover {
+        filter: brightness(1.05);
+      }
+
+      button:active {
+        transform: translateY(1px) scale(0.99);
+      }
+
+      button:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+        outline-offset: 3px;
+      }
+
+      .hint {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        opacity: 0.85;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        main {
+          animation: lift 360ms ease-out both;
+        }
+        @keyframes lift {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo" aria-label="LockIn">
+        <span class="logo-mark" aria-hidden="true">&#10003;</span>
+        LockIn<span style="color: var(--primary)">.</span>
+      </div>
+      <img class="mascot" src="/mascot/sidekick.png" alt="" width="148" height="148" />
+      <h1>You&rsquo;re offline</h1>
+      <p>
+        LockIn needs a connection to load your goals and save changes. Reconnect when
+        you can &mdash; everything you&rsquo;ve already saved is safe.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+      <p class="hint">Tip: keep LockIn installed for one-tap access next time.</p>
+    </main>
+  </body>
+</html>

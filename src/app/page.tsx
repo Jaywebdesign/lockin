@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
+import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { Mascot } from "@/components/shared/mascot";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -117,6 +118,7 @@ export default async function LandingPage() {
           </a>
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <InstallAppButton />
           <ThemeToggle />
           {appHref ? (
             <Button asChild className="h-10 rounded-full px-5">

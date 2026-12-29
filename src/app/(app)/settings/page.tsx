@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BellRing, LogOut, Mail, ShieldCheck, UserRound } from "lucide-react";
 
 import { signOutAction } from "@/actions/auth";
+import { InstallAppCard } from "@/components/pwa/install-app-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -111,6 +112,8 @@ export default async function SettingsPage() {
         </div>
 
         <div className="space-y-5">
+          <InstallAppCard />
+
           <Card className={CARD}>
             <CardHeader className="space-y-1">
               <CardTitle className="text-lg font-semibold tracking-tight">

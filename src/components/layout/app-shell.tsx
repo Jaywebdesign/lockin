@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
 import { NotificationsBell } from "@/components/layout/notifications-bell";
+import { InstallAppButton } from "@/components/pwa/install-app-button";
 import { QuickAdd } from "@/components/layout/quick-add";
 import { UserMenu } from "@/components/layout/user-menu";
 import {
@@ -130,9 +131,10 @@ export function AppShell({
 
       <div className="flex flex-1 flex-col lg:pl-[264px]">
         {/* Mobile top bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border/50 bg-background/70 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border/50 bg-background/70 px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 backdrop-blur-xl lg:hidden">
           <Logo href="/dashboard" />
           <div className="flex items-center gap-0.5">
+            <InstallAppButton />
             <ThemeToggle />
             <NotificationsBell />
             <UserMenu name={name} email={email} compact />
@@ -141,6 +143,7 @@ export function AppShell({
 
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-5 pb-28 sm:px-6 lg:px-10 lg:pt-6 lg:pb-14">
           <div className="mb-3 hidden items-center justify-end gap-1 lg:flex">
+            <InstallAppButton />
             <ThemeToggle />
             <NotificationsBell />
           </div>
@@ -149,7 +152,7 @@ export function AppShell({
       </div>
 
       {/* Mobile bottom navigation with raised centre action */}
-      <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 lg:hidden">
+      <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-md items-end gap-1 rounded-[1.9rem] border border-border/60 bg-card/90 px-2 pt-2 pb-2 shadow-[0_24px_60px_-24px_color-mix(in_oklab,var(--primary)_55%,black)] backdrop-blur-xl">
           {leftItems.map((item) => (
             <MobileNavLink key={item.href} item={item} active={isNavActive(pathname, item.href)} />
